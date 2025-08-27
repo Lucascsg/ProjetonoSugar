@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>noSugar - Login</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body class="fundo-login">
+
+    <main class="container-login">
+
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='imagens/logosemfundo2.png') }}" alt="Logo noSugar" class="logo">
+        </div>
+<!-- Bloco para exibir as mensagens de erro -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h1>Login</h1>
+  <form method="POST">
+            <label for="username">Usuário</label>
+            <input type="text" id="username" name="username" placeholder="Exemplo usuário" required>
+
+            <label for="password">Senha</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit" class="btn-principal">Entrar</button>
+            
+            <a href="{{ url_for('pagina_cadastro') }}" class="link-cadastro">Criar Conta</a>
+        </form>
+
+    </main>
+
+</body>
+</html>

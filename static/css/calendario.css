@@ -1,0 +1,104 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main-content {
+    margin-left: 260px;
+    flex-grow: 1;
+    padding: 40px;
+    background-image: url('../imagens/Planodefundomenu.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.content-card {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px 30px 120px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.main-content h1 {
+    font-family: 'Inknut Antiqua', serif;
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.calendar-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.calendar-table th, .calendar-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+    height: 100px;
+}
+
+.calendar-table thead {
+    background-color: #f2f2f2;
+    font-size: 16px;
+}
+
+.calendar-table .meal-time-header {
+    width: 120px;
+}
+
+.calendar-table .meal-time {
+    font-weight: bold;
+    background-color: #f8f8f8;
+    width: 120px;
+}
+
+.notes-section h2 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.notes-section textarea {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    resize: vertical;
+}
+
+.btn-principal {
+    display: inline-block;
+    background-color: #28a745;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+}
+
+.btn-save-notes {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    background-color: #007bff; /* Azul */
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}

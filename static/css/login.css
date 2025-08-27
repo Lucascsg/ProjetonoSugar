@@ -1,0 +1,108 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-image: url('../imagens/Planodefundolog.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container-login {
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    width: 400px;
+    text-align: center;
+}
+
+/* NOVO ESTILO PARA O CONTAINER DA LOGO */
+.logo-container {
+    background-color: rgba(230, 230, 230, 0.7); /* Cinza claro com 70% de opacidade */
+    display: inline-block; /* Para o container se ajustar ao tamanho da logo */
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px; /* Espaço abaixo da logo */
+}
+
+
+.logo {
+    width: 200px; /* Aumentei um pouco para o fundo ficar melhor */
+    display: block;
+    background-color: rgba(240, 240, 240, 0.8); /* Fundo cinza claro semi-transparente */
+    padding: 15px; /* Espaçamento interno para criar a borda */
+    border-radius: 15px; /* Bordas arredondadas */
+    margin: 0 auto 20px auto; /* Centraliza o item e dá espaço embaixo */
+}
+
+
+h1 {
+   
+    font-family: 'Inknut Antiqua', serif;
+    font-size: 32px; 
+    margin-bottom: 20px;
+    color: #333;
+}
+
+
+form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+label {
+    margin-bottom: 5px;
+    color: #555;
+    font-weight: bold;
+}
+
+input {
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.btn-principal {
+    background-color: #28a745;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.link-cadastro {
+    text-align: center;
+    margin-top: 20px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+/* --- ESTILO PARA MENSAGENS FLASH --- */
+.flash-message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.flash-message.error {
+    background-color: #f8d7da; /* Fundo vermelho claro */
+    color: #721c24; /* Texto vermelho escuro */
+    border: 1px solid #f5c6cb; /* Borda vermelha */
+}

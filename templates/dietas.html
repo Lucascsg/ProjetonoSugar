@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>noSugar - Dietas</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dietas.css') }}">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="{{ url_for('static', filename='imagens/logosemfundo2.png') }}" alt="Logo noSugar" class="logo">
+            </div>
+            <nav class="menu">
+                <a href="{{ url_for('pagina_calendario') }}" class="menu-item">Calendário</a>
+                <a href="#" class="menu-item active">Dietas</a>
+            </nav>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </aside>
+
+       <main class="main-content">
+    <h1>Gerenciar Dietas</h1>
+
+    <form method="POST">
+        <div class="diet-cards-container">
+
+            <div class="diet-card">
+                <img src="{{ url_for('static', filename='imagens/dieta1.png') }}" alt="Dieta Low Carb Clássico">
+                <h2>Low Carb Clássico</h2>
+                <p>{{ dietas_info['Clássico']['detalhado'] | safe }}</p>
+                <div class="day-selector">
+                    <label><input type="radio" name="domingo" value="Clássico" {% if plano_salvo.get('domingo') == 'Clássico' %}checked{% endif %}> D</label>
+                    <label><input type="radio" name="segunda" value="Clássico" {% if plano_salvo.get('segunda') == 'Clássico' %}checked{% endif %}> S</label>
+                    <label><input type="radio" name="terca" value="Clássico" {% if plano_salvo.get('terca') == 'Clássico' %}checked{% endif %}> T</label>
+                    <label><input type="radio" name="quarta" value="Clássico" {% if plano_salvo.get('quarta') == 'Clássico' %}checked{% endif %}> Q</label>
+                    <label><input type="radio" name="quinta" value="Clássico" {% if plano_salvo.get('quinta') == 'Clássico' %}checked{% endif %}> Q</label>
+                    <label><input type="radio" name="sexta" value="Clássico" {% if plano_salvo.get('sexta') == 'Clássico' %}checked{% endif %}> S</label>
+                    <label><input type="radio" name="sabado" value="Clássico" {% if plano_salvo.get('sabado') == 'Clássico' %}checked{% endif %}> S</label>
+                </div>
+            </div>
+
+            <div class="diet-card">
+                <img src="{{ url_for('static', filename='imagens/dieta2.png') }}" alt="Dieta Low Carb Cetogênico">
+                <h2>Low Carb Cetogênico</h2>
+                <p>{{ dietas_info['Cetogênico']['detalhado'] | safe }}</p>
+                <div class="day-selector">
+                    <label><input type="radio" name="domingo" value="Cetogênico" {% if plano_salvo.get('domingo') == 'Cetogênico' %}checked{% endif %}> D</label>
+                    <label><input type="radio" name="segunda" value="Cetogênico" {% if plano_salvo.get('segunda') == 'Cetogênico' %}checked{% endif %}> S</label>
+                    <label><input type="radio" name="terca" value="Cetogênico" {% if plano_salvo.get('terca') == 'Cetogênico' %}checked{% endif %}> T</label>
+                    <label><input type="radio" name="quarta" value="Cetogênico" {% if plano_salvo.get('quarta') == 'Cetogênico' %}checked{% endif %}> Q</label>
+                    <label><input type="radio" name="quinta" value="Cetogênico" {% if plano_salvo.get('quinta') == 'Cetogênico' %}checked{% endif %}> Q</label>
+                    <label><input type="radio" name="sexta" value="Cetogênico" {% if plano_salvo.get('sexta') == 'Cetogênico' %}checked{% endif %}> S</label>
+                    <label><input type="radio" name="sabado" value="Cetogênico" {% if plano_salvo.get('sabado') == 'Cetogênico' %}checked{% endif %}> S</label>
+                </div>
+            </div>
+
+            <div class="diet-card">
+                <img src="{{ url_for('static', filename='imagens/dieta3.png') }}" alt="Dieta Low Carb Leve">
+                <h2>Low Carb Leve</h2>
+                <p>{{ dietas_info['Leve']['detalhado'] | safe }}</p>
+                <div class="day-selector">
+                    <label><input type="radio" name="domingo" value="Leve" {% if plano_salvo.get('domingo') == 'Leve' %}checked{% endif %}> D</label>
+                    <label><input type="radio" name="segunda" value="Leve" {% if plano_salvo.get('segunda') == 'Leve' %}checked{% endif %}> S</label>
+                    <label><input type="radio" name="terca" value="Leve" {% if plano_salvo.get('terca') == 'Leve' %}checked{% endif %}> T</label>
+                    <label><input type="radio" name="quarta" value="Leve" {% if plano_salvo.get('quarta') == 'Leve' %}checked{% endif %}> Q</label>
+                    <label><input type="radio" name="quinta" value="Leve" {% if plano_salvo.get('quinta') == 'Leve' %}checked{% endif %}> Q</label>
+                    <label><input type="radio" name="sexta" value="Leve" {% if plano_salvo.get('sexta') == 'Leve' %}checked{% endif %}> S</label>
+                    <label><input type="radio" name="sabado" value="Leve" {% if plano_salvo.get('sabado') == 'Leve' %}checked{% endif %}> S</label>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-principal">Salvar Plano</button>
+    </form>
+</main>
+    </div>
+
+</body>
+</html>

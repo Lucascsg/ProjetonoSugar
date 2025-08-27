@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>noSugar - Calendário</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/calendario.css') }}">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="{{ url_for('static', filename='imagens/logosemfundo2.png') }}" alt="Logo noSugar" class="logo">
+            </div>
+            <nav class="menu">
+                <a href="#" class="menu-item active">Calendário</a>
+                <a href="{{ url_for('pagina_dietas') }}" class="menu-item">Dietas</a>
+            </nav>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </aside>
+
+       <main class="main-content">
+    <form method="POST">
+        <div class="content-card">
+            <h1>Calendário Semanal</h1>
+            <table class="calendar-table">
+                <thead>
+                    <tr>
+                        <th class="meal-time-header"></th>
+                        <th>Domingo</th>
+                        <th>Segunda</th>
+                        <th>Terça</th>
+                        <th>Quarta</th>
+                        <th>Quinta</th>
+                        <th>Sexta</th>
+                        <th>Sábado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% set dias = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'] %}
+                    {% for refeicao in ['cafe', 'almoco', 'jantar'] %}
+                    <tr>
+                        <td class="meal-time">{{ refeicao.capitalize() }}</td>
+                        {% for dia in dias %}
+                            <td>
+                                {% set tipo_dieta = plano_semanal.get(dia) %}
+                                {% if tipo_dieta %}
+                                    {{ dietas_info[tipo_dieta]['simplificado'][refeicao] }}
+                                {% endif %}
+                            </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <a href="{{ url_for('pagina_dietas') }}" class="btn-principal">Planejar Refeições</a>
+        </div>
+
+        <div class="content-card">
+            <div class="notes-section">
+                <h2>Anotações Diárias:</h2>
+                <textarea name="anotacao" placeholder="Escreva suas anotações aqui...">{{ anotação_salva or '' }}</textarea>
+            </div>
+            <button type="submit" class="btn-save-notes">Salvar Anotações</button>
+        </div>
+    </form>
+</main>
+    </div>
+
+</body>
+</html>

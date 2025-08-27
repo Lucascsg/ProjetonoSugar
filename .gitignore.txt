@@ -1,0 +1,20 @@
+# Pastas de cache e virtual environment
+__pycache__/
+venv/
+.venv/
+*.pyc
+
+# Arquivos de configurações sensíveis
+config.py
+.env
+secrets.txt
+
+# Cache do Visual Studio Code
+.vscode/
+
+# Arquivos de sistema do MacOS
+.DS_Store
+
+# Arquivos de cache e log
+*.log
+temp/
